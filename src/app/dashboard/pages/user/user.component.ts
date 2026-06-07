@@ -6,6 +6,6 @@ import { Component } from '@angular/core';
   templateUrl: './user.component.html',
   styles: ``,
 })
-export class User {
+export default class User {
 
 }

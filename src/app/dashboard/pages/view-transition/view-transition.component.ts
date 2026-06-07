@@ -6,6 +6,6 @@ import { Component } from '@angular/core';
   templateUrl: './view-transition.component.html',
   styles: ``,
 })
-export class ViewTransition {
+export default class ViewTransition {
 
 }

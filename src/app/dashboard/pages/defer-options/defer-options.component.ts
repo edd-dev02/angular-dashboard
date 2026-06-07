@@ -6,6 +6,6 @@ import { Component } from '@angular/core';
   templateUrl: './defer-options.component.html',
   styles: ``,
 })
-export class DeferOptions {
+export default class DeferOptions {
 
 }

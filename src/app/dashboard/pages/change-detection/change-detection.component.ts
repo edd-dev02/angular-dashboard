@@ -6,6 +6,6 @@ import { Component } from '@angular/core';
   templateUrl: './change-detection.component.html',
   styles: ``,
 })
-export class ChangeDetection {
+export default class ChangeDetection {
 
 }

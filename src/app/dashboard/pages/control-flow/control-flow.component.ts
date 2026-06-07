@@ -6,6 +6,6 @@ import { Component } from '@angular/core';
   templateUrl: './control-flow.component.html',
   styles: ``,
 })
-export class ControlFlow {
+export default class ControlFlow {
 
 }

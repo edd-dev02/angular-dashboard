@@ -1,11 +1,13 @@
 import { Component } from '@angular/core';
+import User from './pages/user/user.component';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [],
+  imports: [RouterModule],
   templateUrl: './dashboard.component.html',
   styles: ``,
 })
-export class Dashboard {
+export default class DashboardComponent {
 
 }
