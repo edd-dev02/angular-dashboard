@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { booleanAttribute, Component, Input } from '@angular/core';
 
 @Component({
   selector: 'app-title',
@@ -6,6 +6,13 @@ import { Component } from '@angular/core';
   templateUrl: './title.component.html',
   styleUrl: './title.component.css',
 })
-export class Title {
+export class TitleComponent {
+
+  @Input({ required: true }) // Es obligatorio mandar el valor
+  public title!: string;
+
+  @Input({ transform: booleanAttribute }) 
+  public withShadow: boolean = false;
+
 
 }
