@@ -4,7 +4,10 @@
   "compileOnSave": false,
   "compilerOptions": {
     "paths": {
-      "@shared/*": ["./src/app/shared/*"]
+      "@shared/*": ["./src/app/shared/*"],
+      "@services/*": ["./src/app/dashboard/services/*"],
+      "@interfaces/*": ["./src/app/interfaces/*"],
+      "@environments/*": ["./src/environments/*"],
     },
     "strict": true,
     "noImplicitOverride": true,
