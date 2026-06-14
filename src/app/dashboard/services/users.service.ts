@@ -1,6 +1,8 @@
 import { HttpClient } from '@angular/common/http';
-import { inject, Injectable, signal } from '@angular/core';
-import { User } from '@interfaces/request-response';
+import { computed, inject, Injectable, signal } from '@angular/core';
+import { environment } from '@environments/environments';
+import { User, UsersResponse } from '@interfaces/request-response';
+import { delay, tap } from 'rxjs';
 
 interface State {
   users: User[];
@@ -12,20 +14,39 @@ interface State {
 })
 export class UsersService {
 
-  private http = inject ( HttpClient );
+  private http = inject(HttpClient);
 
   /*
  * # crea una propiedad privada nativa de JavaScript.
  * Es más segura que `private` porque no puede accederse
  * desde fuera de la clase ni en tiempo de ejecución.
  */
-#state = signal<State>({
-  loading: true,
-  users: []
-});
+  #state = signal<State>({
+    loading: true,
+    users: []
+  });
 
-constructor() {
-  console.log("Cargando data");
-}
-  
+  public users = computed( () => this.#state().users ); // Acceder a los resultados de los usuarios
+  public loading = computed( () => this.#state().loading );
+
+  constructor() {
+
+    this.http.get<UsersResponse>(environment.baseUrl, {
+      headers: {
+        'x-api-key': environment.api_key
+      }
+    })
+      .pipe(delay(1500))
+      .subscribe(res => {
+
+        console.log(res);
+
+        this.#state.set({
+          loading: false,
+          users: res.data
+        })
+      })
+
+  }
+
 }
