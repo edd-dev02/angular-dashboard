@@ -2,6 +2,9 @@
 
     <span> {{ product().name }} </span>
     <h2 class="font-bold text-sm my-2"># {{ product().id }}</h2>
-    <button class="bg-blue-500 p-2 rounded text-white hover:bg-blue-600 transition-all">Cantidad {{ product().quantity }}</button>
+    <button
+        class="bg-blue-500 p-2 rounded text-white hover:bg-blue-600 transition-all"
+        (click)="incrementQuantity()"
+     >Cantidad {{ product().quantity }}</button>
 
 </div>

@@ -51,4 +51,14 @@ export default class InputOutput implements OnDestroy {
 
   ).subscribe();
 
+  public updateProduct(product: Product, newQuantity: number) {
+
+    this.products.update( (products) => 
+      products.map((p) => 
+        p.id === product.id ? { ...p, quantity: newQuantity} : p
+      )
+    );
+
+  }
+
 }

@@ -5,7 +5,7 @@
 
     @for (product of products(); track product.id) {
 
-        <app-product-card [product]="product"></app-product-card>
+        <app-product-card [product]="product" (onIncrementQuantity)="updateProduct(product, $event)"></app-product-card>
 
     }
 
