@@ -2,7 +2,7 @@ import { ApplicationConfig, importProvidersFrom, provideBrowserGlobalErrorListen
 import { provideRouter, withViewTransitions } from '@angular/router';
 
 import { routes } from './app.routes';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -17,8 +17,11 @@ export const appConfig: ApplicationConfig = {
       }),
     ),
     // Aqui van los imports tradicionales de los módulos
+    /*
     importProvidersFrom(
       HttpClient
     ),
+    */
+   provideHttpClient(withInterceptorsFromDi()) // Nueva forma de hacerlo
   ]
 };
