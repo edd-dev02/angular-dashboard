@@ -8,6 +8,30 @@ export interface UsersResponse {
     _meta:       Meta;
 }
 
+export interface UserResponse {
+    data:    Data;
+    support: Support;
+}
+
+export interface Cta {
+    label: string;
+    url:   string;
+}
+
+export interface Data {
+    id:         number;
+    email:      string;
+    first_name: string;
+    last_name:  string;
+    avatar:     string;
+}
+
+export interface Support {
+    url:  string;
+    text: string;
+}
+
+
 export interface Meta {
     powered_by:  string;
     docs_url:    string;

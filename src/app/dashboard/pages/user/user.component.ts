@@ -1,11 +1,51 @@
-import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Component, inject, signal } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop'
+import { TitleComponent } from '@shared/title/title.component';
+import type { User } from '@interfaces/request-response';
+import { switchMap } from 'rxjs';
+import { UsersService } from '@services/users.service';
 
 @Component({
   selector: 'app-user',
-  imports: [],
-  templateUrl: './user.component.html',
+  imports: [TitleComponent, CommonModule],
+  template: `
+    <app-title title="User"></app-title>
+
+    @if( user() ) {
+
+      <section>
+        <img 
+          [srcset]="'https://picsum.photos/100?random=' + user()?.id" 
+          [alt]="user()?.first_name"
+          class=""
+        >
+
+        <div>
+          <h3>{{ user()?.first_name }} {{ user()?.last_name }}</h3>
+          <p>{{ user()?.email }}</p>
+        </div>
+        
+      </section>
+
+    } @else {
+      <p>Cargando información...</p>
+    }
+  `,
   styles: ``,
 })
-export default class User {
+export default class UserComponent {
+
+  private route = inject( ActivatedRoute );
+  private usersService = inject( UsersService );
+
+  // public user = signal< User | undefined>(undefined);
+  public user = toSignal( // Toma un Observable y regresa una señal
+    this.route.params.pipe(
+      switchMap( ( { id } ) => this.usersService.getUserById( id ) )
+    )
+  )
+
 
 }

@@ -1,8 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { environment } from '@environments/environments';
-import { User, UsersResponse } from '@interfaces/request-response';
-import { delay, tap } from 'rxjs';
+import type { User, UserResponse, UsersResponse } from '@interfaces/request-response';
+import { delay, map, tap } from 'rxjs';
 
 interface State {
   users: User[];
@@ -47,6 +47,20 @@ export class UsersService {
         })
       })
 
+  }
+
+  getUserById(id: string) {
+
+    return this.http.get<UserResponse>(`${ environment.baseUrl }/${ id }`, {
+      headers: {
+        'x-api-key': environment.api_key
+      }
+    })
+      .pipe(
+        delay( 1500 ),
+        map( resp => resp.data )
+      )
+      
   }
 
 }
