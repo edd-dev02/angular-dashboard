@@ -3,6 +3,10 @@
 
 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
 
-    <app-product-card></app-product-card>
+    @for (product of products(); track product.id) {
+
+        <app-product-card></app-product-card>
+        
+    }
 
 </div>
