@@ -65,7 +65,18 @@ export const routes: Routes = [
     // Ruta por defecto
     {
         path: '',
-        redirectTo: '/dashboard',
+        // redirectTo: '/dashboard',
+        // Funciones en el router: no puede ser asíncrono
+        redirectTo: (route) => { // Al ser función, podemos realizar inyecciones de dependencias
+         console.log(route);
+
+         /*
+         const authService = inject(AuthService);
+         if(autService.isLoggedIn) Si está autenticado redirecciona a...
+         */
+
+         return "/dashboard/material";
+        },
         pathMatch: 'full'
     }
 ];
