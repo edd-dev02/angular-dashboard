@@ -1,2 +1,12 @@
 <h1 class="text-3xl">Material Components</h1>
 <hr class="my-2">
+
+<div class="grid grid-cols-1 sm:grid-cols-3">
+    <mat-slide-toggle></mat-slide-toggle>
+
+    <mat-icon matBadge="15">home</mat-icon>
+
+    <button matButton="elevated" color="primary">Basic</button>
+
+    <button matButton="elevated" (click)="openBottomSheet()">Open file</button>
+</div>
